@@ -15,6 +15,7 @@ local.properties
 *.apk
 *.aab
 *.zip
+/*.mp4
 
 # IDE & OS files
 .idea/

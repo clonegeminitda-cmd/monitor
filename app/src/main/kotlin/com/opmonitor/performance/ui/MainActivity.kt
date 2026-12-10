@@ -63,6 +63,13 @@ class MainActivity : Activity() {
             addv(header, 0, weight = 1f)
             actionSlot = FrameLayout(this@MainActivity)
             addv(actionSlot, ViewGroup.LayoutParams.WRAP_CONTENT)
+            val donateBtn = text("Xin Ăn", 13f, Color.WHITE, bold = true, gravity = Gravity.CENTER).apply {
+                background = rounded(0xFFFF6D00.toInt(), dp(16).toFloat(), dp(1.5f), 0xFFFFD54F.toInt())
+                setPadding(dp(12), dp(6), dp(12), dp(6))
+                isClickable = true
+                setOnClickListener { DonateDialog.show(this@MainActivity) }
+            }
+            addv(donateBtn, ViewGroup.LayoutParams.WRAP_CONTENT, start = dp(8))
         }
         root.addv(top)
         content = FrameLayout(this)

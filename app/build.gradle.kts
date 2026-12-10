@@ -68,7 +68,6 @@ dependencies {
 }
 
 kotlin {
-    jvmToolchain(21)
     compilerOptions {
         // ART cannot run LambdaMetafactory/StringConcatFactory bootstraps and dx does not desugar
         // them, so every lambda / SAM conversion / string concatenation is compiled to plain classes.
@@ -143,7 +142,9 @@ val packageApk by tasks.registering {
     dependsOn(dexApp, conscryptExtract)
     inputs.dir(conscryptDir)
     val manifest = file("src/main/AndroidManifest.xml")
+    val assetsDir = file("src/main/assets")
     inputs.file(manifest)
+    if (assetsDir.exists()) inputs.dir(assetsDir)
     inputs.dir(dexDir)
     outputs.file(apkOut)
     doLast {
@@ -183,6 +184,12 @@ val packageApk by tasks.registering {
         entries += ApkPackager.Entry("resources.arsc", arsc.bytes, compress = false)
         entries += ApkPackager.Entry("res/drawable/ic_launcher.png", launcherPng, compress = false)
         entries += ApkPackager.Entry("res/drawable/ic_stat.png", notifPng, compress = false)
+        if (assetsDir.exists()) {
+            assetsDir.walkTopDown().filter { it.isFile }.sortedBy { it.path }.forEach { f ->
+                val rel = f.relativeTo(assetsDir).invariantSeparatorsPath
+                entries += ApkPackager.Entry("assets/$rel", f.readBytes(), compress = false)
+            }
+        }
 
         val unsigned = layout.buildDirectory.file("intermediates/unsigned.apk").get().asFile
         ApkPackager.writeUnsigned(entries, unsigned)
