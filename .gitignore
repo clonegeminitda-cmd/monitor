@@ -1,0 +1,24 @@
+# Gradle & Kotlin build outputs
+.gradle/
+.kotlin/
+/build/
+/app/build/
+/buildSrc/build/
+local.properties
+
+# Signing keys & secrets (NEVER commit)
+*.p12
+*.jks
+*.keystore
+
+# Prebuilt release binaries & archives (distributed via GitHub Releases)
+*.apk
+*.aab
+*.zip
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

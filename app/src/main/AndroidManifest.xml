@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.opmonitor.performance"
+    android:versionCode="34"
+    android:versionName="1.0.33"
+    android:compileSdkVersion="36">
+
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36" />
+
+    <!-- Kết nối tới adbd của chính máy (127.0.0.1) qua Gỡ lỗi không dây; không gửi dữ liệu ra ngoài. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Kiểm tra Wi-Fi (Gỡ lỗi không dây chỉ chạy khi có Wi-Fi) và lấy IP của máy để lọc kết quả mDNS. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Dịch vụ nền giữ việc đo khi đang chơi game. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- Thông báo đang đo và ô nhập mã ghép nối. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Lớp phủ FPS. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Nhận diện app đang ở màn hình chính (tự theo game, không cần chọn app). -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+    <!-- Hiện tên và biểu tượng game trong lịch sử. -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <application
+        android:name="com.opmonitor.performance.OpmApp"
+        android:label="Monitor"
+        android:icon="@drawable/ic_launcher"
+        android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true">
+
+        <activity
+            android:name="com.opmonitor.performance.ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name="com.opmonitor.performance.service.MonitorService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Đo FPS và hiệu năng của game đang chạy, theo yêu cầu của người dùng, hiển thị lớp phủ FPS" />
+        </service>
+
+        <receiver
+            android:name="com.opmonitor.performance.adb.PairingReceiver"
+            android:exported="false" />
+    </application>
+</manifest>
